@@ -522,8 +522,6 @@ static struct wlr_xwayland *xwayland;
 void
 applybounds(Client *c, struct wlr_box *bbox)
 {
-	int ow = c->geom.width, oh = c->geom.height;
-
 	/* set minimum client size to 1 */
 	c->geom.width = MAX(1 + 2 * (int)c->bw, c->geom.width);
 	c->geom.height = MAX(1 + 2 * (int)c->bw, c->geom.height);
@@ -539,17 +537,6 @@ applybounds(Client *c, struct wlr_box *bbox)
 			c->geom.width = MIN(max.width + 2 * (int)c->bw, c->geom.width);
 		if (max.height > 0 && 2 * (int)c->bw <= INT_MAX - max.height) /* Checks for overflow */
 			c->geom.height = MIN(max.height + 2 * (int)c->bw, c->geom.height);
-	}
-
-	/* grow floating client around it centre to stay on monitor, unless user resizes it */
-	if (c->isfloating && c->mon && c != grabc) {
-		struct wlr_box *w = &c->mon->w;
-		if (c->geom.width > ow)
-			c->geom.x = MAX(w->x, MIN(c->geom.x - (c->geom.width - ow) / 2,
-					w->x + w->width - c->geom.width));
-		if (c->geom.height > oh)
-			c->geom.y = MAX(w->y, MIN(c->geom.y - (c->geom.height - oh) / 2,
-					w->y + w->height - c->geom.height));
 	}
 
 	if (c->geom.x >= bbox->x + bbox->width)
